@@ -23,6 +23,7 @@
        line-height:1.55; font-size:16px}
   .wrap{max-width:860px; margin:0 auto; padding:0 16px}
   section{padding:44px 0 8px}
+  #preco{scroll-margin-top:16px}
   h2{font-size:1.5rem; line-height:1.25; margin:0 0 10px}
   h2 .hl{color:var(--accent)}
   .lead{color:var(--muted); margin:0 0 20px; font-size:1.02rem}
@@ -213,7 +214,7 @@
     <h1>Estude o edital <span class="hl">inteiro</span> ouvindo — sem precisar sentar pra estudar</h1>
     <p class="sub">39 áudio-aulas cobrindo as 4 disciplinas da prova, do primeiro tópico ao último. Você ouve no trabalho, no trânsito e na academia, e transforma o tempo morto do dia em revisão.</p>
     <p><span class="bonus-badge">🎁 BÔNUS: 4 simulados completos modelo FURB de brinde</span></p>
-    <a class="cta" data-checkout href="#">Quero estudar ouvindo — R$ 79,00</a>
+    <a class="cta" href="#preco">Quero estudar ouvindo — R$ 79,00</a>
     <p class="cta-note">De <s>R$ 147,00</s> por R$ 79,00 no lançamento · Pagamento único · Sem mensalidade</p>
     <div class="stats">
       <div class="stat"><b>39</b><span>áudio-aulas</span></div>
@@ -442,7 +443,7 @@
   <section class="final">
     <h2>A prova é em 28/02/2027. <span class="hl">Cada dia de deslocamento pode ser uma aula.</span></h2>
     <p class="lead">Daqui até lá são centenas de horas de trânsito, treino e tarefas que vão passar de qualquer jeito. A diferença é chegar na prova tendo ouvido o edital inteiro — mais de uma vez.</p>
-    <a class="cta" data-checkout href="#">Começar agora por R$ 79,00</a>
+    <a class="cta" href="#preco">Começar agora por R$ 79,00</a>
     <p class="cta-note">Pagamento único · Acesso até a prova · 7 dias de garantia</p>
   </section>
 
@@ -456,11 +457,12 @@
 
 <div class="sticky">
   <div class="sp"><s>R$ 147,00</s><b>R$ 79,00</b><span>preço de lançamento · pagamento único</span></div>
-  <a class="cta" data-checkout href="#">Quero o acesso</a>
+  <a class="cta" href="#preco">Quero o acesso</a>
 </div>
 
 <script>
-  // Aplica o link de checkout em todos os botões de compra.
+  // Aplica o link de checkout só no botão dentro da caixa de preço.
+  // Os demais CTAs rolam até #preco (href="#preco", sem data-checkout).
   document.querySelectorAll("[data-checkout]").forEach(function (a) {
     a.href = LINK_CHECKOUT_HOTMART;
   });
