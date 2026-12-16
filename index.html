@@ -49,6 +49,10 @@
        padding:16px 30px; min-height:56px; box-shadow:0 8px 28px rgba(227,179,65,.25)}
   .cta:active{transform:scale(.98)}
   .cta-note{color:var(--muted); font-size:.88rem; margin-top:12px}
+  .bonus-badge{display:inline-block; background:var(--accent); color:var(--accent-text);
+               font-weight:900; font-size:1rem; line-height:1.3; border-radius:99px;
+               padding:11px 22px; margin:0 auto 22px; max-width:100%;
+               box-shadow:0 8px 28px rgba(227,179,65,.35)}
   .stats{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:34px}
   .stat{background:var(--surface); border:1px solid var(--border); border-radius:14px;
         padding:14px 18px; min-width:128px; flex:1 1 128px; max-width:200px}
@@ -149,6 +153,10 @@
   .price-box li{padding:6px 0 6px 30px; position:relative; color:var(--muted)}
   .price-box li::before{content:"✓"; position:absolute; left:4px; color:var(--ok); font-weight:900}
   .price-box li b{color:var(--text)}
+  .price-box li.bonus{background:rgba(227,179,65,.14); border:1px solid var(--accent);
+                      border-radius:10px; padding:10px 12px 10px 30px; margin:4px 0 8px;
+                      color:var(--text); font-weight:700}
+  .price-box li.bonus::before{content:"🎁"; left:6px; top:9px; font-size:.95rem}
   .anchor{color:var(--muted); font-size:.95rem; max-width:620px; margin:16px auto 0; text-align:center}
 
   /* Garantia */
@@ -204,6 +212,7 @@
     <span class="badge">Guarda Municipal de Balneário Camboriú · <b>Edital nº 001/2026 (FURB)</b> · Prova em 28/02/2027</span>
     <h1>Estude o edital <span class="hl">inteiro</span> ouvindo — sem precisar sentar pra estudar</h1>
     <p class="sub">39 áudio-aulas cobrindo as 4 disciplinas da prova, do primeiro tópico ao último. Você ouve no trabalho, no trânsito e na academia, e transforma o tempo morto do dia em revisão.</p>
+    <p><span class="bonus-badge">🎁 BÔNUS: 4 simulados completos modelo FURB de brinde</span></p>
     <a class="cta" data-checkout href="#">Quero estudar ouvindo — R$ 79,00</a>
     <p class="cta-note">De <s>R$ 147,00</s> por R$ 79,00 no lançamento · Pagamento único · Sem mensalidade</p>
     <div class="stats">
@@ -243,7 +252,7 @@
       <li><b>As leis federais que caem na prova</b> <span>— ECA, Estatuto da Pessoa Idosa, Lei Brasileira de Inclusão e Estatuto Geral das Guardas Municipais (Lei nº 13.022/2014).</span></li>
       <li><b>Português completo</b> <span>— interpretação, gramática, concordância, regência, crase e os porquês.</span></li>
       <li><b>Conhecimentos Gerais completo</b> <span>— Brasil, Santa Catarina e Balneário Camboriú: território, população, identidade, patrimônio, cidade, economia, meio ambiente, cidadania e serviços públicos.</span></li>
-      <li class="destaque"><b>4 simulados completos modelo FURB</b> <span>— 50 questões cada, com gabarito comentado, liberados na área de membros na reta final, um por semana (30/01, 06/02, 13/02 e 20/02/2027).</span></li>
+      <li class="destaque"><b>🎁 BÔNUS — 4 simulados completos modelo FURB de brinde</b> <span>— 50 questões cada, com gabarito comentado, liberados na área de membros na reta final, um por semana (30/01, 06/02, 13/02 e 20/02/2027).</span></li>
       <li><b>Acesso pelo celular ou computador</b> <span>— na área de membros da Hotmart, até 28/02/2027, o dia da prova.</span></li>
     </ul>
   </section>
@@ -327,8 +336,8 @@
   </section>
 
   <section id="simulados">
-    <h2>Simulados das <span class="hl">últimas 4 semanas</span></h2>
-    <p class="lead">Ouvir o edital inteiro é metade do caminho. Na reta final, você testa o que fixou: um simulado completo por semana, liberado na área de membros todo sábado — o último uma semana antes da prova. É o treino no formato real, com tempo de corrigir o rumo entre um simulado e outro.</p>
+    <h2>🎁 Bônus: 4 simulados completos <span class="hl">de brinde</span></h2>
+    <p class="lead"><b>Inclusos no preço, sem custo extra.</b> Ouvir o edital inteiro é metade do caminho. Na reta final, você testa o que fixou: um simulado completo por semana, liberado na área de membros todo sábado — o último uma semana antes da prova. É o treino no formato real, com tempo de corrigir o rumo entre um simulado e outro.</p>
     <div class="sim-grid">
       <div class="sim-card"><span class="sim-n">Simulado 1</span><span class="sim-data">30/01</span><span class="sim-dia">sábado · 2027</span><p>50 questões modelo FURB, com gabarito comentado.</p></div>
       <div class="sim-card"><span class="sim-n">Simulado 2</span><span class="sim-data">06/02</span><span class="sim-dia">sábado · 2027</span><p>50 questões modelo FURB, com gabarito comentado.</p></div>
@@ -375,6 +384,7 @@
       <p class="unico">pagamento único</p>
       <ul>
         <li><b>39 áudio-aulas</b> — as 4 disciplinas do edital</li>
+        <li class="bonus">+ 4 simulados de brinde (200 questões com gabarito comentado)</li>
         <li><b>Acesso até 28/02/2027</b>, o dia da prova</li>
         <li><b>Sem mensalidade</b> e sem renovação automática</li>
         <li><b>Área de membros Hotmart</b>, no celular ou computador</li>
