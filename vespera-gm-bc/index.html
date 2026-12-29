@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Apostila Estratégica de Véspera — GM Balneário Camboriú | Ouvi Passei</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0b1220;color:#f3f6fb;padding:28px 16px 40px}
+  .wrap{max-width:560px;margin:0 auto}
+  .topo{text-align:center;margin-bottom:22px}
+  .logo{width:110px;height:110px;object-fit:contain;border-radius:50%;background:#fff;padding:6px}
+  h1{font-size:24px;line-height:1.25;margin-top:14px}
+  .sub{color:#aebbd2;font-size:15px;margin-top:6px;line-height:1.45}
+  .insta{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:999px;background:#f5b301;color:#111827;text-decoration:none;font-weight:800;font-size:15px}
+  .lista{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  .card{background:#141e33;border:1px solid #263453;border-radius:16px;padding:16px}
+  .card h2{font-size:17px;line-height:1.3}
+  .meta{color:#aebbd2;font-size:13px;margin:4px 0 12px}
+  audio{width:100%;height:42px}
+  .pdf{display:block;text-align:center;margin-top:18px;padding:16px;border-radius:16px;border:2px solid #f5b301;color:#f5b301;text-decoration:none;font-weight:800;font-size:16px}
+  .rodape{text-align:center;color:#7f8da8;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo">
+    <img class="logo" src="../logo.png" alt="Ouvi Passei">
+    <h1>Apostila Estratégica de Véspera</h1>
+    <p class="sub">Guarda Municipal de Balneário Camboriú<br>Áudios na íntegra, na ordem da apostila</p>
+    <a class="insta" href="https://www.instagram.com/ouvipassei/" target="_blank" rel="noopener">@ouvipassei no Instagram</a>
+  </div>
+  <div class="lista">
+    <div class="card"><h2>1. Legislação</h2><p class="meta">Tópicos 1 a 7 · 45min30s</p><audio controls preload="none" src="audio-resumo-legislacao-gm-bc.mp3"></audio></div>
+    <div class="card"><h2>2. Direito Administrativo</h2><p class="meta">Tópicos 8 a 20 · 1h35min41s</p><audio controls preload="none" src="audio-resumo-administrativo-gm-bc.mp3"></audio></div>
+    <div class="card"><h2>3. Direito Penal</h2><p class="meta">Tópicos 21 a 28 · 1h05min42s</p><audio controls preload="none" src="audio-resumo-penal-gm-bc.mp3"></audio></div>
+    <div class="card"><h2>4. Direito Processual Penal</h2><p class="meta">Tópicos 29 a 31 · 26min18s</p><audio controls preload="none" src="audio-resumo-processual-penal-gm-bc.mp3"></audio></div>
+    <div class="card"><h2>5. Direito Constitucional</h2><p class="meta">Tópicos 32 a 38 · 1h00min39s</p><audio controls preload="none" src="audio-resumo-constitucional-gm-bc.mp3"></audio></div>
+    <div class="card"><h2>6. Atuação da Guarda Municipal</h2><p class="meta">Tópicos 39 a 50 · 1h18min54s</p><audio controls preload="none" src="audio-resumo-atuacao-guarda-gm-bc.mp3"></audio></div>
+  </div>
+  <a class="pdf" href="apostila-vespera-gm-bc.pdf" target="_blank" rel="noopener">Abrir a apostila em PDF ↗</a>
+  <p class="rodape">Ouvi Passei · concurso se estuda ouvindo</p>
+</div>
+<script>
+  const audios = document.querySelectorAll('audio');
+  audios.forEach(function (audio) {
+    audio.addEventListener('play', function () {
+      audios.forEach(function (outro) { if (outro !== audio) outro.pause(); });
+      const card = audio.closest('.card');
+      const titulo = card ? card.querySelector('h2').textContent.trim() : 'Apostila de Véspera';
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: titulo,
+          artist: 'Ouvi Passei',
+          album: 'Apostila Estratégica de Véspera — GM Balneário Camboriú',
+          artwork: [{ src: '../logo.png', sizes: '512x512', type: 'image/png' }]
+        });
+        navigator.mediaSession.setActionHandler('play', function () { audio.play(); });
+        navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
+        navigator.mediaSession.setActionHandler('seekbackward', function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+        navigator.mediaSession.setActionHandler('seekforward', function () { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); });
+      }
+    });
+  });
+</script>
+</body>
+</html>
