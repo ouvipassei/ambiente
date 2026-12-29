@@ -26,23 +26,50 @@
 <body>
 <div class="wrap">
   <div class="topo">
-    <img class="logo" src="../logo.png" alt="Ouvi Passei">
+    <img class="logo" src="logo.png" alt="Ouvi Passei">
     <h1>Apostila Estratégica de Véspera</h1>
     <p class="sub">Guarda Municipal de Balneário Camboriú<br>Áudios na íntegra, na ordem da apostila</p>
     <a class="insta" href="https://www.instagram.com/ouvipassei/" target="_blank" rel="noopener">@ouvipassei no Instagram</a>
   </div>
+
   <div class="lista">
-    <div class="card"><h2>1. Legislação</h2><p class="meta">Tópicos 1 a 7 · 45min30s</p><audio controls preload="none" src="audio-resumo-legislacao-gm-bc.mp3"></audio></div>
-    <div class="card"><h2>2. Direito Administrativo</h2><p class="meta">Tópicos 8 a 20 · 1h35min41s</p><audio controls preload="none" src="audio-resumo-administrativo-gm-bc.mp3"></audio></div>
-    <div class="card"><h2>3. Direito Penal</h2><p class="meta">Tópicos 21 a 28 · 1h05min42s</p><audio controls preload="none" src="audio-resumo-penal-gm-bc.mp3"></audio></div>
-    <div class="card"><h2>4. Direito Processual Penal</h2><p class="meta">Tópicos 29 a 31 · 26min18s</p><audio controls preload="none" src="audio-resumo-processual-penal-gm-bc.mp3"></audio></div>
-    <div class="card"><h2>5. Direito Constitucional</h2><p class="meta">Tópicos 32 a 38 · 1h00min39s</p><audio controls preload="none" src="audio-resumo-constitucional-gm-bc.mp3"></audio></div>
-    <div class="card"><h2>6. Atuação da Guarda Municipal</h2><p class="meta">Tópicos 39 a 50 · 1h18min54s</p><audio controls preload="none" src="audio-resumo-atuacao-guarda-gm-bc.mp3"></audio></div>
+    <div class="card">
+      <h2>1. Legislação</h2>
+      <p class="meta">Tópicos 1 a 7 · 51min57s</p>
+      <audio controls preload="none" src="audio-resumo-legislacao-gm-bc.mp3"></audio>
+    </div>
+    <div class="card">
+      <h2>2. Direito Administrativo</h2>
+      <p class="meta">Tópicos 8 a 20 · 2h05min26s</p>
+      <audio controls preload="none" src="audio-resumo-administrativo-gm-bc.mp3"></audio>
+    </div>
+    <div class="card">
+      <h2>3. Direito Penal</h2>
+      <p class="meta">Tópicos 21 a 28 · 1h31min57s</p>
+      <audio controls preload="none" src="audio-resumo-penal-gm-bc.mp3"></audio>
+    </div>
+    <div class="card">
+      <h2>4. Direito Processual Penal</h2>
+      <p class="meta">Tópicos 29 a 31 · 32min46s</p>
+      <audio controls preload="none" src="audio-resumo-processual-penal-gm-bc.mp3"></audio>
+    </div>
+    <div class="card">
+      <h2>5. Direito Constitucional</h2>
+      <p class="meta">Tópicos 32 a 38 · 1h19min05s</p>
+      <audio controls preload="none" src="audio-resumo-constitucional-gm-bc.mp3"></audio>
+    </div>
+    <div class="card">
+      <h2>6. Atuação da Guarda Municipal</h2>
+      <p class="meta">Tópicos 39 a 50 · 1h47min59s</p>
+      <audio controls preload="none" src="audio-resumo-atuacao-guarda-gm-bc.mp3"></audio>
+    </div>
   </div>
+
   <a class="pdf" href="apostila-vespera-gm-bc.pdf" target="_blank" rel="noopener">Abrir a apostila em PDF ↗</a>
   <p class="rodape">Ouvi Passei · concurso se estuda ouvindo</p>
 </div>
 <script>
+  // Reprodução em segundo plano: controles na tela bloqueada e um áudio por vez.
   const audios = document.querySelectorAll('audio');
   audios.forEach(function (audio) {
     audio.addEventListener('play', function () {
@@ -54,7 +81,7 @@
           title: titulo,
           artist: 'Ouvi Passei',
           album: 'Apostila Estratégica de Véspera — GM Balneário Camboriú',
-          artwork: [{ src: '../logo.png', sizes: '512x512', type: 'image/png' }]
+          artwork: [{ src: 'logo.png', sizes: '512x512', type: 'image/png' }]
         });
         navigator.mediaSession.setActionHandler('play', function () { audio.play(); });
         navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
