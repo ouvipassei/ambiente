@@ -19,6 +19,10 @@
   .card h2{font-size:17px;line-height:1.3}
   .meta{color:#aebbd2;font-size:13px;margin:4px 0 12px}
   audio{width:100%;height:42px}
+  .velocidade{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .velocidade span{color:#aebbd2;font-size:13px;font-weight:700}
+  .velocidade button{border:1px solid #263453;background:#0b1220;color:#f3f6fb;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:800;cursor:pointer}
+  .velocidade button.ativo{background:#f5b301;border-color:#f5b301;color:#111827}
   .pdf{display:block;text-align:center;margin-top:18px;padding:16px;border-radius:16px;border:2px solid #f5b301;color:#f5b301;text-decoration:none;font-weight:800;font-size:16px}
   .rodape{text-align:center;color:#7f8da8;font-size:12px;margin-top:16px}
 </style>
@@ -26,7 +30,7 @@
 <body>
 <div class="wrap">
   <div class="topo">
-    <img class="logo" src="../logo.png" alt="Ouvi Passei">
+    <img class="logo" src="logo.png" alt="Ouvi Passei">
     <h1>Apostila Estratégica de Véspera</h1>
     <p class="sub">Guarda Municipal de Balneário Camboriú<br>Áudios na íntegra, na ordem da apostila</p>
     <a class="insta" href="https://www.instagram.com/ouvipassei/" target="_blank" rel="noopener">@ouvipassei no Instagram</a>
@@ -37,31 +41,37 @@
       <h2>1. Legislação</h2>
       <p class="meta">Tópicos 1 a 7 · 49min09s</p>
       <audio controls preload="none" src="audio-resumo-legislacao-gm-bc.mp3"></audio>
+      <div class="velocidade"><span>Velocidade:</span><button type="button" data-vel="1" class="ativo">1x</button><button type="button" data-vel="1.25">1,25x</button><button type="button" data-vel="1.5">1,5x</button><button type="button" data-vel="2">2x</button></div>
     </div>
     <div class="card">
       <h2>2. Direito Administrativo</h2>
       <p class="meta">Tópicos 8 a 20 · 1h43min20s</p>
       <audio controls preload="none" src="audio-resumo-administrativo-gm-bc.mp3"></audio>
+      <div class="velocidade"><span>Velocidade:</span><button type="button" data-vel="1" class="ativo">1x</button><button type="button" data-vel="1.25">1,25x</button><button type="button" data-vel="1.5">1,5x</button><button type="button" data-vel="2">2x</button></div>
     </div>
     <div class="card">
       <h2>3. Direito Penal</h2>
       <p class="meta">Tópicos 21 a 28 · 1h10min57s</p>
       <audio controls preload="none" src="audio-resumo-penal-gm-bc.mp3"></audio>
+      <div class="velocidade"><span>Velocidade:</span><button type="button" data-vel="1" class="ativo">1x</button><button type="button" data-vel="1.25">1,25x</button><button type="button" data-vel="1.5">1,5x</button><button type="button" data-vel="2">2x</button></div>
     </div>
     <div class="card">
       <h2>4. Direito Processual Penal</h2>
       <p class="meta">Tópicos 29 a 31 · 28min24s</p>
       <audio controls preload="none" src="audio-resumo-processual-penal-gm-bc.mp3"></audio>
+      <div class="velocidade"><span>Velocidade:</span><button type="button" data-vel="1" class="ativo">1x</button><button type="button" data-vel="1.25">1,25x</button><button type="button" data-vel="1.5">1,5x</button><button type="button" data-vel="2">2x</button></div>
     </div>
     <div class="card">
       <h2>5. Direito Constitucional</h2>
       <p class="meta">Tópicos 32 a 38 · 1h05min31s</p>
       <audio controls preload="none" src="audio-resumo-constitucional-gm-bc.mp3"></audio>
+      <div class="velocidade"><span>Velocidade:</span><button type="button" data-vel="1" class="ativo">1x</button><button type="button" data-vel="1.25">1,25x</button><button type="button" data-vel="1.5">1,5x</button><button type="button" data-vel="2">2x</button></div>
     </div>
     <div class="card">
       <h2>6. Atuação da Guarda Municipal</h2>
       <p class="meta">Tópicos 39 a 50 · 1h25min13s</p>
       <audio controls preload="none" src="audio-resumo-atuacao-guarda-gm-bc.mp3"></audio>
+      <div class="velocidade"><span>Velocidade:</span><button type="button" data-vel="1" class="ativo">1x</button><button type="button" data-vel="1.25">1,25x</button><button type="button" data-vel="1.5">1,5x</button><button type="button" data-vel="2">2x</button></div>
     </div>
   </div>
 
@@ -71,6 +81,15 @@
 <script>
   // Reprodução em segundo plano: controles na tela bloqueada e um áudio por vez.
   const audios = document.querySelectorAll('audio');
+  document.querySelectorAll('.card').forEach(function (card) {
+    const audio = card.querySelector('audio');
+    card.querySelectorAll('.velocidade button').forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        audio.playbackRate = parseFloat(botao.dataset.vel);
+        card.querySelectorAll('.velocidade button').forEach(function (b) { b.classList.toggle('ativo', b === botao); });
+      });
+    });
+  });
   audios.forEach(function (audio) {
     audio.addEventListener('play', function () {
       audios.forEach(function (outro) { if (outro !== audio) outro.pause(); });
@@ -81,7 +100,7 @@
           title: titulo,
           artist: 'Ouvi Passei',
           album: 'Apostila Estratégica de Véspera — GM Balneário Camboriú',
-          artwork: [{ src: '../logo.png', sizes: '512x512', type: 'image/png' }]
+          artwork: [{ src: 'logo.png', sizes: '512x512', type: 'image/png' }]
         });
         navigator.mediaSession.setActionHandler('play', function () { audio.play(); });
         navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
