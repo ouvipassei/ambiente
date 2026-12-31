@@ -105,7 +105,7 @@ function playAudio(){stopAudio();const d=disc();
   player.onerror=()=>{const u=new SpeechSynthesisUtterance(cur.audioText||cur.text);u.lang='pt-BR';u.rate=speed;speechSynthesis.speak(u)};
   player.play()};
  if(window.AUDIO&&window.AUDIO[key])start(window.AUDIO[key]);
- else{const sc=document.createElement('script');sc.src='audio-'+d.id+'.js';
+ else{const sc=document.createElement('script');sc.src='audio-'+d.id+'-'+Math.ceil(cur.level/5)+'.js';
   sc.onload=()=>start(window.AUDIO[key]);sc.onerror=()=>start('audio/'+key+'.mp3');document.head.appendChild(sc)}
  heard=true;$('toQ').disabled=false;$('play').textContent='⏸ Tocando… toque para reiniciar';return;
  player.playbackRate=speed;
