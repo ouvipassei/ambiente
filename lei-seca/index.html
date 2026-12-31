@@ -6,22 +6,34 @@
 <link rel="icon" href="../logo.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1526;color:#f2f5fa}
-header{padding:18px 16px 8px;text-align:center}header img{width:74px;height:74px;border-radius:50%}
-h1{margin:8px 0 2px;font-size:26px}.sub{color:#b9c6da;font-size:14px;margin:0}
-.stats{display:flex;gap:10px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
-.stat{background:#16263f;border:1px solid #27405f;border-radius:12px;padding:8px 14px;font-weight:700}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 12px;justify-content:flex-start}
-@media(min-width:760px){.tabs{justify-content:center}}
-.tab{flex:0 0 auto;border:2px solid #27405f;background:#16263f;color:#f2f5fa;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
-.tab.on{border-color:#f5b921;background:#233a5c}
-main{max-width:720px;margin:0 auto;padding:0 16px 90px}
-.law{text-align:center;color:#b9c6da;font-size:13px;margin:2px 0 10px}
-.trail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
-.node{width:76px;height:76px;border-radius:50%;border:0;color:#fff;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.45);position:relative}
-.node.lock{background:#33465f!important;color:#8fa3bd;cursor:not-allowed}
-.node.done{outline:4px solid #f5b921}
-.node small{display:block;font-size:11px;font-weight:700}
-.nlabel{font-size:13px;color:#dbe6f5;text-align:center;max-width:320px;margin-top:-8px}
+body{background:#071426}
+#game header{max-width:980px;margin:0 auto;padding:16px 18px 4px}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:19px}
+.topbar .xp{color:#f5b921}.topbar .trophy{color:#fff}.topbar .trophy b{color:#f5b921}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:980px;margin:0 auto;padding:14px 18px 4px}
+.tab{border:0;background:#132a47;color:#c7d6ea;border-radius:16px;padding:14px 6px 12px;font-weight:800;cursor:pointer;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.4);font-size:15px;line-height:1.25}
+.tab svg{width:26px;height:26px;display:block;margin:0 auto 6px}
+.tab small{display:block;font-weight:600;color:#9db4cf;margin-top:3px;font-size:13px}
+.tab.on{background:#1d6fb8;color:#fff}.tab.on small{color:#d6e9f8}
+main{max-width:980px;margin:0 auto;padding:12px 18px 90px}
+.banner{background:#1d6fb8;border-radius:18px;padding:20px 22px;margin:10px 0 8px}
+.banner .law{color:#cfe6f7;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.banner h2{margin:4px 0 6px;font-size:27px}
+.banner p{margin:0;color:#e6f2fb;line-height:1.5;font-size:15px}
+.trail{display:flex;flex-direction:column;align-items:center;gap:34px;padding:34px 0 10px}
+.tnode{text-align:center;position:relative;padding-top:14px;width:100%;max-width:420px}
+.node{width:92px;height:92px;border-radius:50%;border:0;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.node svg{width:42px;height:42px}
+.node.done{background:#22b573}
+.node.cur{background:#1d6fb8;outline:5px solid #f5b921;outline-offset:2px}
+.node.lock{background:#2c4258;color:#7e97b2;cursor:not-allowed;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.node.open{background:#1d6fb8}
+.startbadge{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#132a47;color:#fff;font-size:12px;font-weight:900;letter-spacing:.08em;padding:5px 12px;border-radius:8px;white-space:nowrap;z-index:2}
+.stars{color:#f5b921;font-size:17px;letter-spacing:3px;margin-top:7px;line-height:1}
+.stars .off{color:#33506f}
+.nlabel{font-weight:800;font-size:16px;margin:6px auto 0;max-width:340px;line-height:1.35;position:static}
+.nsrc{color:#9db4cf;font-size:13px;margin-top:2px}
+@media(max-width:599px){.tabs{gap:7px;padding:12px 10px 2px}.tab{font-size:12.5px;padding:11px 2px 9px;border-radius:13px}.tab svg{width:22px;height:22px}main{padding:8px 12px calc(80px + env(safe-area-inset-bottom))}.node{width:84px;height:84px}.banner h2{font-size:23px}.topbar{font-size:17px}}
 .card{background:#122238;border:1px solid #27405f;border-radius:18px;padding:18px;margin-top:12px}
 .src{color:#f5b921;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 h2{margin:6px 0 12px;font-size:22px}
@@ -48,9 +60,9 @@ footer a{color:#f5b921}
 .social svg{width:34px;height:34px}
 #game{display:none}
 img{max-width:100%}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-@media(max-width:599px){header{padding-top:calc(14px + env(safe-area-inset-top))}header img{width:64px;height:64px}h1{font-size:23px}main{padding:0 12px calc(80px + env(safe-area-inset-bottom))}.node{width:68px;height:68px;font-size:22px}.card{padding:14px;border-radius:16px}.lawtext{font-size:15px;padding:12px}.alt{padding:14px 12px;min-height:52px}.btn{padding:16px;min-height:54px}.tabs{padding:12px 10px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{padding:11px 15px}}
-@media(min-width:600px) and (max-width:1023px){main{max-width:760px}h1{font-size:30px}.node{width:82px;height:82px}.card{padding:22px}.lawtext{font-size:17px}.tabs{justify-content:center}}
-@media(min-width:1024px){main{max-width:980px}header{padding-top:28px}header img{width:88px;height:88px}h1{font-size:36px}.sub{font-size:16px}.tabs{justify-content:center}.tab{padding:12px 22px;font-size:16px}.node{width:90px;height:90px;font-size:28px}.nlabel{font-size:14px;max-width:420px}.card{padding:28px}.lawtext{font-size:17px}.alt{font-size:16px}.alt:hover,.tab:hover,.node:not(.lock):hover{filter:brightness(1.15)}}
+@media(max-width:599px){.card{padding:14px;border-radius:16px}.lawtext{font-size:15px}}
+@media(min-width:600px) and (max-width:1023px){.card{padding:22px}.lawtext{font-size:17px}}
+@media(min-width:1024px){.card{padding:26px}.lawtext{font-size:17px}}
 </style></head><body>
 <section id="splash"><img class="logo" src="../logo.png" alt="Ouvi Passei"><h1>Lei Seca por Níveis</h1>
 <p class="sub">Ouça o artigo, acerte 4 de 5 e desbloqueie o próximo nível.<br>Constitucional · Administrativo · Penal · Processo Penal</p>
@@ -59,9 +71,7 @@ img{max-width:100%}button{-webkit-tap-highlight-color:transparent;touch-action:m
 <a href="https://www.instagram.com/ouvipassei" target="_blank" rel="noopener" aria-label="Instagram @ouvipassei"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>@ouvipassei</a>
 <a href="https://www.tiktok.com/@ouvipassei" target="_blank" rel="noopener" aria-label="TikTok @ouvipassei"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4.2-1.3v6.6c0 3.5-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5 15.4c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-3V3h3.3z"/></svg>@ouvipassei</a>
 </div></section>
-<div id="game"><header><img src="../logo.png" alt="Ouvi Passei"><h1>Lei Seca por Níveis</h1>
-<p class="sub">Ouça o artigo, acerte 4 de 5 e desbloqueie o próximo nível.</p>
-<div class="stats"><span class="stat" id="xp">XP 0</span><span class="stat" id="done">0/80 níveis</span></div></header>
+<div id="game"><header><div class="topbar"><span class="xp">⚡ <span id="xp">0 XP</span></span><span class="trophy">🏆 <span id="done">0/20 níveis</span></span></div></header>
 <nav class="tabs" id="tabs"></nav><main id="app"></main>
 <footer>Ouvi Passei · <a href="https://ouvipassei.com.br/">ouvipassei.com.br</a><br>Somente letra da lei. Confira sempre o texto oficial atualizado.</footer>
 <script>
@@ -73,16 +83,25 @@ const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(S));renderStats()}
 function prog(d,l){return S.prog[d+':'+l]||{passed:false,best:0,attempts:0}}
 function unlocked(d,l){return l===1||prog(d,l-1).passed}
-function renderStats(){let done=0;DATA.forEach(d=>d.levels.forEach(l=>{if(prog(d.id,l.level).passed)done++}));
- $('xp').textContent='XP '+S.xp;$('done').textContent=done+'/80 níveis'}
-function tabs(){$('tabs').innerHTML=DATA.map(d=>'<button class="tab'+(d.id===curDisc?' on':'')+'" onclick="pick(\''+d.id+'\')">'+d.short+'</button>').join('')}
+const ICONS={constitucional:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9M2.5 12L12 4l9.5 8z"/></svg>',administrativo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',penal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 13-8.5 8.5a2.1 2.1 0 1 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg>','processo-penal':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg>'};
+const ICHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+const IPHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4.5" height="7" rx="2"/><rect x="17" y="14" width="4.5" height="7" rx="2"/></svg>';
+const ILOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>';
+function renderStats(){const d=disc();const done=d.levels.filter(l=>prog(d.id,l.level).passed).length;$('xp').textContent=S.xp+' XP';$('done').textContent=done+'/20 níveis'}
+function tabs(){$('tabs').innerHTML=DATA.map(d=>'<button class="tab'+(d.id===curDisc?' on':'')+'" onclick="pick(\''+d.id+'\')">'+(ICONS[d.id]||'')+d.short+'<small>'+d.levels.filter(l=>prog(d.id,l.level).passed).length+'/20</small></button>').join('')}
 function pick(id){curDisc=id;stopAudio();trail()}
 function disc(){return DATA.find(d=>d.id===curDisc)}
-function trail(){tabs();renderStats();const d=disc();
- $('app').innerHTML='<p class="law">'+d.law+' · '+d.levels.filter(l=>prog(d.id,l.level).passed).length+'/20 concluídos</p><div class="trail">'
- +d.levels.map((l,i)=>{const p=prog(d.id,l.level),u=unlocked(d.id,l.level);
-  const off=[0,70,110,70,0,-70,-110,-70][i%8];
-  return '<div style="transform:translateX('+off+'px);text-align:center"><button class="node'+(u?'':' lock')+(p.passed?' done':'')+'" style="background:'+d.color+'" '+(u?'onclick="openLevel('+l.level+')"':'disabled')+'>'+(u?l.level:'🔒')+(p.passed?'<small>'+'★'.repeat(p.best>=5?3:p.best>=4?2:1)+'</small>':'')+'</button><div class="nlabel">'+l.title+'</div></div>'}).join('')
+function trail(){tabs();renderStats();const d=disc();const done=d.levels.filter(l=>prog(d.id,l.level).passed).length;
+ const curLevel=(d.levels.find(l=>!prog(d.id,l.level).passed)||{}).level;
+ $('app').innerHTML='<div class="banner"><p class="law">'+d.law+'</p><h2>'+d.name+'</h2><p>Ouça o artigo, acerte pelo menos 4 de 5 questões e desbloqueie o próximo nível.<br>'+done+'/20 concluídos.</p></div><div class="trail">'
+ +d.levels.map(l=>{const p=prog(d.id,l.level),u=unlocked(d.id,l.level),isCur=l.level===curLevel;
+  const cls=p.passed?'done':(!u?'lock':(isCur?'cur':'open'));
+  const icon=p.passed?ICHECK:(!u?ILOCK:IPHONE);
+  const stars=p.passed?(p.best>=5?3:p.best>=4?2:1):0;
+  return '<div class="tnode">'+(isCur&&!p.passed?'<span class="startbadge">COMEÇAR</span>':'')
+  +'<button class="node '+cls+'" '+(u?'onclick="openLevel('+l.level+')"':'disabled')+' aria-label="Nível '+l.level+', '+l.title+'">'+icon+'</button>'
+  +'<div class="stars">'+'★'.repeat(stars)+'<span class="off">'+'★'.repeat(3-stars)+'</span></div>'
+  +'<div class="nlabel">Nível '+l.level+' · '+l.title+'</div><div class="nsrc">'+l.source+'</div></div>'}).join('')
  +'</div><button class="btn sec" onclick="if(confirm(\'Reiniciar todo o progresso?\')){S={xp:0,prog:{}};save();trail()}">Reiniciar progresso</button>';
  window.scrollTo(0,0)}
 let cur=null;
